@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 public class PlayerScript : MonoBehaviour
 {
     CharacterController controller;
-    const float DEATH_Y = 10;
+    const float DEATH_Y = 24;
 
     // Start is called before the first frame update
     void Start()
@@ -17,6 +17,7 @@ public class PlayerScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        Debug.Log(transform.position.y);
         if (transform.position.y <= DEATH_Y)
         {
             SceneManager.LoadScene(0);
@@ -38,6 +39,6 @@ public class PlayerScript : MonoBehaviour
 
             // TODO: find modifier (difference between character controller and transform speeds)
             controller.Move(hit.transform.forward * platformSpeed * Time.deltaTime);
-        }
+        }       
     }
 }
